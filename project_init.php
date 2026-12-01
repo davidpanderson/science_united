@@ -25,6 +25,7 @@
 
 // If there are new projects:
 // set su_project.authenticator and state using mysql
+// Then run project_digest.php again
 
 require_once("../inc/keywords.inc");
 require_once("../inc/project_ids.inc");

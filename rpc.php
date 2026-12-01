@@ -372,10 +372,19 @@ function create_host($req, $user) {
     return $host;
 }
 
+// return true if $h is probably the requesting host
+//
 function similar_host($h, $req) {
     $hi = $req->host_info;
     if ($h->domain_name != (string)$hi->domain_name) return false;
-    if ($h->last_ip_addr != (string)$hi->ip_addr) return false;
+    if ($h->os_name != (string)$hi->os_name) return false;
+    if ($h->p_vendor != (string)$hi->p_vendor) return false;
+    if ($h->p_model != (string)$hi->p_model) return false;
+
+    //if ($h->d_total != (double)$hi->d_total) return false;
+        // No.  This can change
+    //if ($h->last_ip_addr != (string)$hi->ip_addr) return false;
+        // No.  This can change
     return true;
 }
 
@@ -413,7 +422,7 @@ function lookup_records($req) {
         }
     }
 
-    if (isset($req->attributes()->opaque)) {
+    if (isset($req->opaque)) {
         $host_id = (int)$req->opaque->host_id;
         $host = BoincHost::lookup_id($host_id);
         if ($host) {

@@ -193,6 +193,12 @@ class SUHostProject {
         $db = BoincDb::get();
         return $db->enum('su_host_project', 'SUHostProject', $where_clause, $order_clause);
     }
+    static function delete_for_host($host_id) {
+        $db = BoincDb::get();
+        return $db->delete_aux('su_host_project',
+            "host_id=$host_id"
+        );
+    }
     static function delete_all() {
         $db = BoincDb::get();
         return $db->delete_aux('su_host_project', 1);

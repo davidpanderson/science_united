@@ -795,3 +795,4 @@ But if the project is detached and reattached, it starts from zero
 What happens then on the server?  It sees a negative delta and complains.
 
 Better: include cpu/gpu ec/time in RPC reply for new projects
+Need to modify client to parse this
