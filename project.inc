@@ -19,7 +19,6 @@ define("IMAGE_PATH", "../user_profile/images/");
 define("IMAGE_URL", "user_profile/images/");
 define("PROFILE_PATH", "../user_profile/");
 define("PROFILE_URL", "user_profile/");
-define('EMAIL_USE_CMD', true);
 define("STYLESHEET", "custom.css");
 define("STYLESHEET2", "su.css");
 define("LANGUAGE_FILE", "languages.txt");
@@ -44,6 +43,10 @@ define('HOME_PAGE', 'su_home.php');
 define('SHOW_USER_PAGE', 'su_show_user.php');
 define('NEED_CREDIT_TO_POST_EXCEPT_HELP', false);
 define('WELCOME_PAGE', 'su_welcome.php');
+
+//define('EMAIL_USE_CMD', true);
+define('EMAIL_FROM', 'noreply@scienceunited.org');
+define('EMAIL_FROM_NAME', 'Science United');
 
 define("GLOBAL_HEAD_EXTRA", "
 <!-- Global site tag (gtag.js) - Google Analytics -->

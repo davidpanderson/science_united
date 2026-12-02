@@ -40,11 +40,12 @@ function su_send_email($user, $x) {
 }
 
 function do_user($user) {
+    global $now;
     $x = "Dear $user->name:<p><p>Greetings from Science United. ";
 
     $hosts = BoincHost::enum("userid = $user->id and total_credit>=0");
     if (count($hosts) == 0) {
-        if ($user->create_time < time() - 7*86400) {
+        if ($user->create_time < $now - 7*86400) {
             // give up after a week
             return;
         }
@@ -61,7 +62,7 @@ function do_user($user) {
     // find work done by user's hosts since last email
     // Add 1 day because of accounting period
     //
-    $t0 = time() - ($ndays+1)*86400;
+    $t0 = $now - ($ndays+1)*86400;
     $uas = SUAccountingUser::enum("user_id = $user->id and create_time > $t0");
     $delta = new_delta_set();
     foreach ($uas as $ua) {
@@ -83,7 +84,7 @@ function do_user($user) {
             $delta->njobs_success+$delta->njobs_fail
         );
 
-        $t0 = time() - 86400.*7;
+        $t0 = $now - 86400.*7;
     } else {
         $x .= sprintf(
             "Your computers haven't reported work in the last %s.",
@@ -98,7 +99,7 @@ function do_user($user) {
     $y = '';
     foreach ($hosts as $host) {
         if ($host->rpc_time < $t0 || $no_new_work) {
-            $idle_days = (int)((time() - $host->rpc_time)/86400);
+            $idle_days = (int)(($now - $host->rpc_time)/86400);
             if ($idle_days>0) {
                 $x .= sprintf(
                     "Your computer '%s' hasn't contacted us in %d days.<br>",
@@ -118,16 +119,18 @@ function do_user($user) {
         $x .= " Get help <a href=https://scienceunited.org/su_help.php>here</a>.";
     }
     su_send_email($user, $x);
-    $x = time() + $user->send_email*86400;
+    $x = $now + $user->send_email*86400 - 3600;
+        // this runs about every 24 hours but not exact
     $ret = $user->update("seti_last_result_time=$x");
     if (!$ret) {
         log_write("user update failed");
     }
 }
 
+$now = time();
+
 function main() {
     log_write("starting");
-    $now = time();
     $users = BoincUser::enum("send_email > 0 and seti_last_result_time < $now");
     foreach ($users as $user) {
         do_user($user);
