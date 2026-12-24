@@ -30,9 +30,9 @@ echo sprintf('
     <ul>
     <li> On desktop systems:
     %s
-    <li> On headless Linux systems: run
-    <pre>ps -x | grep boinc</pre>
-    and look for a "boinc-client" process
+    <li> On headless Linux systems with procps, run
+    <pre>ps -C boinc,boinc_client -o pid,comm</pre>
+    and look for a process named <code>boinc</code> or <code>boinc_client</code>.
     </ul>',
     tra("Look for the BOINC icon %1 in your system tray or dock.",
         "<img height=24 src=https://boinc.berkeley.edu/logo/boinc32.bmp>"
